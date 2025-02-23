@@ -25,4 +25,3 @@
 **Description**: Changing a password in backup server.
 **Command**: passwd
 ***
-
