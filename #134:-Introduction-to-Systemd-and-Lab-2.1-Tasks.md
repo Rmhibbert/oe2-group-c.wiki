@@ -17,6 +17,12 @@ done
 `
 ***
 
+### Change permission
+**Description**: Change the permission of the script
+
+**Command**: `sudo chmod +x ~/hello.sh`
+***
+
 ### Find folder
 **Description**: After create the hello.sh script, find the file path to system
 
@@ -60,12 +66,20 @@ ExecStart=/home/group-c/hello.sh`
 
 ***
 
+### Add yourself to group
+**Description**: Add yourself to the systemd-journal group
+
+**Command**: `sudo usermod -aG systemd-journal $(whoami)`
+
+***
+
+
 ### Write the log
 **Description**: After check the status, you can see the log of the file by running this command
 
 **Command**: `journalctl -u hello -e`
 
-![image](https://github.com/user-attachments/assets/026bd8a6-7e13-46a0-bf99-1db1e35181d6)
+![image](https://github.com/user-attachments/assets/4f76b8f6-0eb4-44da-8fab-95caee4e2a3a)
 
 ***
 
