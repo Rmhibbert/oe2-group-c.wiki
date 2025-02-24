@@ -55,12 +55,18 @@ ExecStart=/home/group-c/hello.sh`
 **Description**: After the Authentication is complete and the service is running, check the status of the service
 
 **Command**: `systemctl status hello.service`
+
+![image](https://github.com/user-attachments/assets/ef76ebdd-fb5f-4e66-8758-87266c7acf22)
+
 ***
 
 ### Write the log
 **Description**: After check the status, you can see the log of the file by running this command
 
 **Command**: `journalctl -u hello -e`
+
+![image](https://github.com/user-attachments/assets/026bd8a6-7e13-46a0-bf99-1db1e35181d6)
+
 ***
 
 ## Challenges
