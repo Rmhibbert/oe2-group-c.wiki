@@ -100,6 +100,13 @@
 
 ***
 
+### Regenerating certificates in a Puppet deployment
+
+**Description**: If the agent test have an error occur when try to run the test. Follow this documentation for regenerating the CA
+
+**Link**: https://www.puppet.com/docs/puppet/7/ssl_regenerate_certificates.html 
+***
+
 ## Challenges
 None
 
