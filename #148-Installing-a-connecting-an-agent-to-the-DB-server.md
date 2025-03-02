@@ -42,3 +42,14 @@ sudo systemctl enable puppet
 **Command**: sudo puppet agent --server=mgmt-c --no-daemonize --verbose --onetime
 
 ***
+
+**Description**: we signed the certificate on management and now its connected
+
+**Command**: 
+![](https://github.com/user-attachments/assets/eca27a77-e095-476e-b321-01f159afd2b5)
+
+***
+
+
+
+
