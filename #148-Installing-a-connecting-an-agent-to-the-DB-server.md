@@ -37,3 +37,8 @@ sudo systemctl enable puppet
 
 ***
 
+**Description**: Connect your agent to the puppet server
+
+**Command**: sudo puppet agent --server=mgmt-c --no-daemonize --verbose --onetime
+
+***
