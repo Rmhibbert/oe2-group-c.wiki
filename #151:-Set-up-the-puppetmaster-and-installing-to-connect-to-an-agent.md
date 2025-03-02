@@ -34,22 +34,10 @@
 **Description**: Added the certname, server, and runinterval into the puppet.conf
 
 **Command**: 
-`[main]`
-`certname = mgmt-c.oe2.org.nz`
-`server = mgmt-c`
-`runinterval = 1h`
-
-***
-
-### Edit the puppet.conf file
-
-**Description**: Added the certname, server, and runinterval into the puppet.conf
-
-**Command**: 
-`[main]`
-`certname = mgmt-c.oe2.org.nz`
-`server = mgmt-c`
-`runinterval = 1h`
+* `[main]`
+* `certname = mgmt-c.oe2.org.nz`
+* `server = mgmt-c`
+* `runinterval = 1h`
 
 ***
 
@@ -91,8 +79,8 @@
 **Description**: Ensure the Puppet Server starts on boot and is currently running.
 
 **Command**: 
-`* sudo systemctl start puppetserver`
-`* sudo systemctl enable puppetserver`
+* `sudo systemctl start puppetserver`
+* `sudo systemctl enable puppetserver`
 
 ***
 
@@ -113,6 +101,6 @@
 ***
 
 ## Challenges
-Text
+None
 
 ***
