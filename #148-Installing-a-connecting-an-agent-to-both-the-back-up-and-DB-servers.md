@@ -15,6 +15,25 @@ sudo apt install puppet-agent -y
 
 **Description**: Edit the config files
 
+![](https://github.com/user-attachments/assets/cf748d4a-6de1-43d5-9d7f-110852bbde32)
+
 **Command**: sudo nano /etc/puppetlabs/puppet/puppet.conf
 
 ***
+
+**Description**: Start and enable puppet
+
+**Command**: 
+sudo systemctl start puppet
+sudo systemctl enable puppet
+
+***
+
+**Description**: Verify if the puppet is running
+
+![](https://github.com/user-attachments/assets/f6630ae0-b22f-4645-9921-9d573d7c5dea)
+
+**Command**: sudo systemctl status puppet
+
+***
+
