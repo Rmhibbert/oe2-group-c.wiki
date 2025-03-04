@@ -1,3 +1,6 @@
+
+link to the ticket: https://rt.dataraster.com/Ticket/Display.html?id=175
+
 ## Add the Puppet repository
 
 **Description**: Download and install the Puppet 7 repository package on the database server. This step ensures that Puppet can be installed and updated using apt.
