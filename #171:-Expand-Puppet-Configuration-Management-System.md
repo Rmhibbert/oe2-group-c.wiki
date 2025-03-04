@@ -1,21 +1,30 @@
-Link to ticket: https://rt.dataraster.com/Ticket/Display.html?id=175&results=32acea503e979e8be5a0c8944cfe335c
+## Add the Puppet repository
 
-
-## Step by step
-
-**Description**: Downloaded the repository 
+**Description**: Download and install the Puppet 7 repository package on the database server. This step ensures that Puppet can be installed and updated using apt.
 
 **Command**:
-wget https://apt.puppet.com/puppet7-release-jammy.deb
-sudo dpkg -i puppet7-release-jammy.deb
-sudo apt update
+* `wget https://apt.puppet.com/puppet7-release-jammy.deb`
+* `sudo dpkg -i puppet7-release-jammy.deb`
+* `sudo apt update`
+
 ***
 
-**Description**: Configure the Puppet agent
+## Install the Puppet agent package
 
-**Command**:
-server = mgmt-c
-certname = mgmt-c.oe2.org.nz
+**Description**: Install the Puppet agent package, which allows the server to communicate with the Puppet master.
+
+**Command**: `sudo apt install puppet-agent -y`
+
+***
+
+## Configure the Puppet agent
+
+**Description**: Modify the Puppet agent configuration file to specify the Puppet server and certificate name.
+
+**Command**: `sudo nano /etc/puppetlabs/puppet/puppet.conf`
+**Added the following line under main**
+
+
 ***
 
 **Description**:
