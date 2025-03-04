@@ -24,8 +24,12 @@
 **Command**: `sudo nano /etc/puppetlabs/puppet/puppet.conf`
 **Added the following line under main**
 
+server = mgmt-c
+
+certname = backup-c.oe2.org.nz
 
 ***
+
 
 **Description**:
 
@@ -43,3 +47,11 @@
 
 **Command**:
 ***
+
+![](https://github.com/user-attachments/assets/7a0fbc0f-084e-43bc-a25d-f822a46c11e9)
+waiting for sign on management server
+
+
+![](https://github.com/user-attachments/assets/7c7fd943-65a6-4ca5-a9de-b856ce601360)
+has been signed
+
