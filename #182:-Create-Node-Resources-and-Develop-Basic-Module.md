@@ -45,37 +45,50 @@ Content of init.pp
   }
 }`
 
-***
+*** 
 
-### 
+### Add include sudo
 
-**Description**: 
+**Description**: Add include sudo into the site.pp file in management server
 
-**Command**: 
+**Command**: `include sudo`
 
-***
-
-### 
-
-**Description**: 
-
-**Command**: 
+![image](https://github.com/user-attachments/assets/c63b8648-56ff-4944-83be-f681cbead66a)
 
 ***
 
-### 
+### Adding the sudoers Configuration File
 
-**Description**: 
+**Description**: Copy a verified sudoers file into the module’s files directory.
 
-**Command**: 
+**Command**: `cp /etc/sudoers /etc/puppetlabs/code/modules/sudo/files/etc/sudoers`
 
 ***
 
-### 
+### Change Ownership of the sudoers File
 
-**Description**: 
+**Description**: Ensure that the sudoers file is owned by the puppet user and group
 
-**Command**: 
+**Command**: `sudo chown -R puppet:puppet /etc/puppetlabs/code/modules/sudo/files/`
+
+***
+
+### Restart the puppetserver
+
+**Description**: Restart the puppetserver on management server
+
+**Command**: `sudo systemctl restart puppetserver`
+
+***
+
+### Run the Puppet Agent
+
+**Description**: Execute the following command on the node to apply the configuration
+
+**Command**: `sudo /opt/puppetlabs/bin/puppet agent --server=mgmt-c --no-daemonize --verbose --onetime`
+
+![image](https://github.com/user-attachments/assets/bc779a00-4eb6-49ff-b6ba-9a994940e389)
+
 
 ***
 
