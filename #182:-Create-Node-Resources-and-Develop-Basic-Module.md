@@ -92,16 +92,7 @@ Content of init.pp
 
 ***
 
-### 
-
-**Description**: 
-
-**Command**: 
-
-***
-
-
 ## Challenges
-
+I was having trouble applying the configuration as it kept giving me errors. Additionally, the command provided for applying the configuration was incorrect—I only needed to use the server name mgmt-c instead of the full mgmt-c.oe2.org.nz.
 
 ***
