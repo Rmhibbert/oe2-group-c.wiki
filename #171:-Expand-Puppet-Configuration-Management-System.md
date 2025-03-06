@@ -34,27 +34,69 @@ certname = backup-c.oe2.org.nz
 ***
 
 
-**Description**:
+**Description**: Start and enable the Puppet agent:
 
 **Command**:
+
+sudo systemctl start puppet
+
+sudo systemctl enable puppet
+
 ***
 
-
-**Description**:
+**Description**: Verify the Puppet agent is running:
 
 **Command**:
+
+sudo systemctl status puppet
+
 ***
 
-
-**Description**:
+**Description**:  Connect your agent to the puppet server manually with the following command:
 
 **Command**:
+
+sudo puppet agent --server=mgmt-c --no-daemonize --verbose --onetime
+
 ***
+
+**Description**: If the puppet command is not recognized the following command is required
+
+**Command**:
+
+sudo ln -s /opt/puppetlabs/server/bin/puppetserver /usr/bin/puppetserver
+
+***
+
+**Description**: If there is any issues with certificate run these commands on the agent
+**Command**:
+
+sudo puppet resource service puppet ensure=stopped
+
+sudo rm -r /etc/puppetlabs/puppet/ssl
+
+sudo puppet resource service puppet ensure=running
+
+sudo systemctl restart puppet
+
+sudo systemctl start puppet
+
+sudo systemctl enable puppet
+
+***
+
+**Description**: Now the agent is waiting for the puppet to sign 
+**Command**:
 
 ![](https://github.com/user-attachments/assets/7a0fbc0f-084e-43bc-a25d-f822a46c11e9)
-waiting for sign on management server
 
+***
+
+**Description**: The puppet has now signed and agent is linked up
+**Command**:
 
 ![](https://github.com/user-attachments/assets/7c7fd943-65a6-4ca5-a9de-b856ce601360)
-has been signed
+![](https://github.com/user-attachments/assets/6134f77a-cd7f-4d33-b222-b61528afd98c)
 
+
+***
