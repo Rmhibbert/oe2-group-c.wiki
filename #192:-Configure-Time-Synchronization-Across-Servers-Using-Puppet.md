@@ -99,3 +99,32 @@ include ntp_service
 
 ***
 
+**Description**: Run the puppet agent on each machine
+
+**Command**: sudo puppet agent --server=mgmt-c --no-daemonize --verbose --onetime
+ 
+![image](https://github.com/user-attachments/assets/316b5756-883d-4f0a-8f5a-4c52a59ac099)
+
+***
+
+## Testing the NTP Configuration
+
+**Description**: Check if ntp service is running on servers
+
+**Command**: sudo systemctl status ntp
+
+![](https://github.com/user-attachments/assets/7b3278c5-8723-4eac-8a7c-3790cbbcbc2e)
+
+***
+
+**Description**: check synchronization of severs
+
+**Command**: 
+
+ntpq -p
+
+ntpstat
+
+![](https://github.com/user-attachments/assets/d7206eb4-aadb-43ad-bfcf-c65c887d8480)
+
+***
