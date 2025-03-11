@@ -120,6 +120,6 @@ include mariadb::install, mariadb::config, mariadb::service
 ***
 
 ## Challenges
-Text
+None
 
 ***
