@@ -70,4 +70,18 @@ then add include nagios under mgmt server
 
 ***
 
+### Update install.pp
+
+**Description**: Add in a nagios plugin to my install file 
+
+**Command**:
+
+ exec { "nagios_plugin":
+        command => '/opt/puppetlabs/bin/puppet module install puppetlabs-nagios_core',
+        creates => '/etc/puppetlabs/code/enviroments/production/modules/nagios_core',
+        require =>  Package['nagios4'],
+ }
+
+***
+
 
