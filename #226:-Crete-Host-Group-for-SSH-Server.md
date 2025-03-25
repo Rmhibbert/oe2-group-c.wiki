@@ -13,7 +13,7 @@
 **Command**: 
 nagios_hostgroup { "my-ssh-servers":
 target => "/etc/nagios4/conf.d/ppt_hostgroups.cfg",
-mode => "0444",
+mode => "0644",
 alias => "My SSH Servers",
 members => "db-x.oe2.org.nz, app-x.oe2.org.nz, backup-x.oe2.org.nz",
 }
@@ -27,7 +27,7 @@ members => "db-x.oe2.org.nz, app-x.oe2.org.nz, backup-x.oe2.org.nz",
 **Command**: 
 nagios_hostgroup { "my-database-server":
     target => "/etc/nagios4/conf.d/ppt_hostgroups.cfg",
-    mode => "0444",
+    mode => "0644",
     alias => "My DB Server",
     members => "db-c",
   }
