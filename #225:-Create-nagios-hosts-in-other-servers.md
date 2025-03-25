@@ -38,7 +38,7 @@ Link to the ticket: https://rt.dataraster.com/Ticket/Display.html?id=225&results
 **Description**: Add the backup and mgmt to the config file
 
 **Command**: 
-  # Define a Nagios host to monitor the backup server
+  Define a Nagios host to monitor the backup server
   nagios_host { 'backup-c':
     target                => '/etc/nagios4/conf.d/ppt_hosts.cfg',
     alias                 => 'backup',
@@ -51,7 +51,7 @@ Link to the ticket: https://rt.dataraster.com/Ticket/Display.html?id=225&results
     mode                  => '0644',
   }
 
-  # Define a Nagios host to monitor the mgmt server
+  Define a Nagios host to monitor the mgmt server
   nagios_host { 'mgmt-c':
     target                => '/etc/nagios4/conf.d/ppt_hosts.cfg',
     alias                 => 'mgmt',
