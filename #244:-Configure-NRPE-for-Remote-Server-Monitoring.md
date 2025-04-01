@@ -87,5 +87,93 @@ Link to the ticket: https://rt.dataraster.com/Ticket/Display.html?id=244&results
 
 ***
 
+## Create NRPE file structure
 
+### On the mgmt server create file structure
+
+**Description**: change directory to modules 
+
+**Command**: cd /etc/puppetlabs/code/modules
+
+**Description**: Create files
+
+**Command**: sudo mkdir -p nrpe/files nrpe/templates nrpe/manifests
+
+***
+
+### Move nrpe file to modules
+
+**Description**: copy the config file into modules
+
+**Command**:  sudo cp /etc/nagios/nrpe.cfg /etc/puppetlabs/code/modules/nrpe/files
+
+### Edit the file
+
+**Description**: Add the allowed host to the config file
+
+**Command**: allowed_hosts=127.0.0.1,::1,mgmt-c
+
+***
+
+### Create manifest files
+
+**Description**: Create the init.pp install.pp service.pp config.pp
+
+**Command**: sudo touch init.pp
+
+
+**Description**: init.pp content
+
+**Command**: class nrpe {include nrpe::install}
+
+
+
+**Description**: service.pp content
+
+**Command**: 
+
+class nrpe::service {
+service { "nagios-nrpe-server":
+ensure => running,
+hasstatus => true,
+hasrestart => true,
+enable => true,
+require => Class["nrpe::config"],
+}
+}
+
+
+
+**Description**: config.pp content
+
+**Command**:  
+
+class nrpe::config {
+file { "/etc/nagios/nrpe.cfg":
+ensure => present,
+source => "puppet:///modules/nrpe/files/npre.cfg",
+mode => "0444",
+owner => "root",
+group => "root",
+require => Class["nrpe::install"],
+notify => Class["nrpe::service"],
+}
+}
+
+
+**Description**: install.pp content
+
+**Command**: 
+
+class nrpe::install {
+        package{"nagios-nrpe-server":
+        ensure=>present
+        }
+        package { 'nagios-nrpe-plugin':
+        ensure => installed,
+     }
+}
+
+***
+ 
 
