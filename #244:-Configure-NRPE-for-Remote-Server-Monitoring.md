@@ -23,7 +23,8 @@ Link to the ticket: https://rt.dataraster.com/Ticket/Display.html?id=244&results
 
 **Description**: In the config file add the allowed hosts
 
-**Command**: allowed_hosts=db-c
+**Command**: allowed_hosts=127.0.0.1,::1,db-c
+
 
 
 ### edit the disk check
