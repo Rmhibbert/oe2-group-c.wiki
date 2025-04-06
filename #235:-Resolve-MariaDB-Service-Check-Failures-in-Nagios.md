@@ -57,6 +57,14 @@ by Nagios and an optional second argument.
 
 ***
 
+### Update the server
+
+**Description**: Update the code and the server
+
+**Command**: `sudo puppet agent --test`
+
+***
+
 ## Challenges
 Text
 
