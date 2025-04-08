@@ -120,6 +120,6 @@ include mariadb::install, mariadb::config, mariadb::service
 ***
 
 ## Challenges
-None
+I encountered an issue while running the test agent to apply the module to the Nagios server. The error was caused by a problem in the disk setup code.
 
 ***
