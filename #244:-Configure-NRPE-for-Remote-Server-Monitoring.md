@@ -177,3 +177,22 @@ class nrpe::install {
 ***
  
 
+Fixes
+
+
+syntax issue, add the members as 1 item not separate strings 
+
+use the correct target to the ppt_services.cfg on my service 
+ 
+Adding check_nrpe to check command on remote disks service
+
+Add the server names to allowhosts in /etc/nagios/nrpe.cfg
+
+edit the check to sdb1
+
+then 
+
+sudo systemctl restart nagios-nrpe-server.service
+sudo systemctl status nagios-nrpe-server.service
+
+sudo puppet agent --test
