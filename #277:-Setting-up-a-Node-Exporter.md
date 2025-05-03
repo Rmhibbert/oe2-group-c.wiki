@@ -91,7 +91,7 @@ sudo ufw allow 9100/tcp
 
 **Description**:
 
-**Command**: `sudo nano prometheus-2.53.4.linux-amd64/prometheus.yml`
+**Command**: `sudo nano /usr/local/bin/prometheus/prometheus.yml`
 ```yaml
 - job_name: 'node-exporter'
   static_configs:
