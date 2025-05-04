@@ -1,8 +1,8 @@
 ## Step by step
 
-### install node exporter on BackUp server
+### Install Node Exporter on Backup Server
 
-**Description**:
+**Description**: Download the Node Exporter binary package from the official Prometheus GitHub repository. This package includes the precompiled binary necessary to expose system metrics for Prometheus to collect.
 
 **Command**: `wget https://github.com/prometheus/node_exporter/releases/download/v1.9.1/`
 `node_exporter-1.9.1.linux-amd64.tar.gz`
@@ -13,19 +13,18 @@
 
 ### Extract the tarball file and cd into the file
 
-**Description**: 
+**Description**: Unpack the downloaded tar.gz archive to extract the Node Exporter executable and other files. Then, change into the extracted directory to access the binary.
 
 **Command**: `tar -xvf node_exporter-1.9.1.linux-amd64.tar.gz`
 `cd node_exporter-1.9.1.linux-amd64`
 
 ![image](https://github.com/user-attachments/assets/8b99f482-3764-4925-96a0-384269a2121b)
 
-
 ***
 
 ### run this comand 
 
-**Description**: 
+**Description**: Start Node Exporter manually to confirm it runs correctly. This command launches the exporter, which begins exposing system metrics on port 9100
 
 **Command**: `./node_exporter`
 ![image](https://github.com/user-attachments/assets/f28ce8b2-c2ed-4df9-b6ff-beb5093818bd)
@@ -35,7 +34,7 @@
 
 ### Copy the node_exporter into /usr/local/bin/
 
-**Description**:
+**Description**: Move the Node Exporter binary to /usr/local/bin/ so it is accessible system-wide and can be managed via a systemd service.
 
 **Command**: `sudo cp node_exporter /usr/local/bin/`
 
@@ -43,7 +42,7 @@
 
 ### Create a systemd file for node_exporter, and add the following code
 
-**Description**:
+**Description**: Create a new systemd service unit file for Node Exporter, allowing it to be managed like other background services. This configuration ensures Node Exporter runs under the prometheus user and starts automatically at boot.
 
 **Command**: `sudo nano /etc/systemd/system/node_exporter.service`
 
@@ -66,7 +65,7 @@ WantedBy=multi-user.target
 
 ### Now start and enable the node exporter
 
-**Description**:
+**Description**: Reload systemd to recognize the new service file, then start and enable Node Exporter so it runs now and automatically on every system reboot. The firewall is also configured to allow traffic on port 9100.
 
 **Command**: 
 ```bash
@@ -80,7 +79,7 @@ sudo ufw allow 9100/tcp
 
 ### Check the status of node_exporter
 
-**Description**:
+**Description**: Verify that Node Exporter is running correctly and listening on the expected port. This confirms that the service is active and there are no issues with the configuration.
 
 **Command**: `sudo systemctl status node_exporter.service`
 ![image](https://github.com/user-attachments/assets/631da8c4-3dc0-4cf9-a6b1-2aa55bd69cf5)
@@ -89,7 +88,7 @@ sudo ufw allow 9100/tcp
 
 ### Edit the prometheus.yml file
 
-**Description**: 
+**Description**: Update Prometheus’s configuration file to add the Node Exporter as a scrape target. This allows Prometheus to collect system metrics from the Backup server.
 
 **Command**: `sudo nano /usr/local/bin/prometheus/prometheus.yml` and `sudo nano prometheus-2.53.4.linux-amd64/prometheus.yml`
 ```yaml
