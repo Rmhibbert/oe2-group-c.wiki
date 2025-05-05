@@ -101,7 +101,7 @@ sudo ufw allow 9100/tcp
 
 ### Add rule 1 in /usr/local/bin/prometheus
 
-**Description**: 
+**Description**: This step defines two Prometheus rule groups: a recording rule to calculate free memory percentage, and an alerting rule to detect when an instance is down for more than 1 minute.
 
 **Command**: 
 ```yaml
@@ -130,9 +130,9 @@ groups:
 
 ***
 
-### Add the second rule 
+### Add Rule 2 
 
-**Description**: 
+**Description**: This rule group includes a recording rule to summarize HTTP in-progress requests by job, and an alerting rule that triggers if CPU usage exceeds 85% for 10 minutes.
 
 **Command**: 
 ```yaml
@@ -159,9 +159,9 @@ groups:
 
 ***
 
-### Check if both rule are correct
+### Validate Rules
 
-**Description**: 
+**Description**: Ensure the Prometheus rule files (rule1.yml and rule2.yml) are syntactically correct before applying them.
 
 **Command**: `sudo ./promtool check rules rule1.yml` and `sudo ./promtool check rules rule2.yml`
 ![image](https://github.com/user-attachments/assets/0f212f6c-5f11-4c12-b4af-6a5508781b35)
@@ -170,7 +170,7 @@ groups:
 
 ### Add the rule to prometheus.yml file
 
-**Description**: 
+**Description**: Link the rule files in the main Prometheus configuration so they are loaded on startup.
 
 **Command**: 
 <pre>
@@ -184,7 +184,7 @@ rule_files:
 
 ### Restart Prometheus
 
-**Description**: 
+**Description**: Reload Prometheus system configurations and apply the new rule files.
 
 **Command**: 
 <pre>
@@ -197,7 +197,7 @@ sudo systemctl restart prometheus
 
 ### Install Grafana
 
-**Description**: 
+**Description**: Set up Grafana to visualize metrics and alerts from Prometheus.
 
 **Command**: 
 <pre>
@@ -220,7 +220,7 @@ sudo systemctl start grafana-server
 
 ### Start and Enable Grafana
 
-**Description**: 
+**Description**: Enable Grafana to start at boot and allow web access through port 3000.
 
 **Command**: 
 <pre>
