@@ -37,6 +37,7 @@
     CustomLog ${APACHE_LOG_DIR}/access.log combined
 </VirtualHost>
 ```
+![image](https://github.com/user-attachments/assets/33ec0037-8db1-43dc-86c2-53c1a6e35a5c)
 
 ***
 
