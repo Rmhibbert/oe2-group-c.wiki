@@ -15,7 +15,7 @@
 **Command**: 
 ```apache
 <VirtualHost *:80>
-    ServerName group-f.op-bit.nz
+    ServerName group-c.op-bit.nz
     DocumentRoot /var/www/owncloud
 
     <Directory /var/www/owncloud>
