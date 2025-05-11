@@ -43,3 +43,5 @@ sudo rsync -avz -e "ssh -i ~/.ssh/id_rsa" /var/lib/prometheus/ group-c@20.40.64.
 sudo rsync -avz -e "ssh -i ~/.ssh/id_rsa" /usr/local/bin/ group-c@20.40.64.18:/home/group-c/storage/
 
 ***
+
+Need to check were these go next class
