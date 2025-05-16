@@ -90,7 +90,7 @@ rsync -avz -e "ssh -i ~/.ssh/id_rsa" /tmp/owncloud.sql group-c@20.40.64.18:/home
 
 ### Create a init.pp inside manifest file
 
-**Description**: 
+**Description**: This Puppet manifest defines a backup class that automatically configures backup jobs based on the server's role (app, db, or mgmt). It sets up the /opt/scripts directory, deploys the correct backup script, and schedules a cron job to run it four times daily at staggered intervals to balance load.
 
 **Command**: 
 ```puppet
@@ -142,7 +142,7 @@ class backup (
 
 ### add the class in site.pp
 
-**Description**: 
+**Description**: Assign the backup class to each node in your site.pp, specifying the correct role (app, db, or mgmt) so Puppet knows which script and schedule to apply.
 
 **Command**: 
 ```puppet
@@ -167,16 +167,22 @@ class { 'backup':
 
 ### Apply the Puppet module
 
-**Description**: Test the agent on each server 
+**Description**: Run the Puppet agent on each server to fetch and apply the configuration, including script deployment and cron setup.
 
 **Command**: `sudo puppet agent -t`
 
 ***
 
-### Check for cron job, and run the nbackup script
+### Check for cron job, and run the backup script
 
-**Description**: 
+**Description**: Verify that the backup cron job is installed and that the script works by executing it manually. This helps confirm that your rsync commands and database dumps are configured correctly.
 
 **Command**: `sudo crontab -l` `sudo /opt/scripts/backup.sh`
+![image](https://github.com/user-attachments/assets/1db0e18d-1530-4a11-b3f6-312d1a06432b)
+![image](https://github.com/user-attachments/assets/51a0d70c-885c-4b60-8654-088356e226f4)
+![image](https://github.com/user-attachments/assets/2b990110-d52b-46c8-81eb-93b9fa875af0)
 
 ***
+
+Here the back up file inside the offsite server
+![image](https://github.com/user-attachments/assets/3e2536e7-623c-490a-9982-b9570bb7d56c)
