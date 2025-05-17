@@ -4,7 +4,7 @@
 
 **Description**: After completing the server setup, open your browser and navigate to the ownCloud installation page using the provided URL. This interface will allow you to complete the initial configuration.
 
-**Command**: URL: http://group-f.op-bit.nz/owncloud
+**Command**: URL: http://group-c.op-bit.nz/owncloud
 
 ***
 
