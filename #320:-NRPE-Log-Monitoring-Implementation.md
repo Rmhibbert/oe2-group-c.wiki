@@ -126,7 +126,7 @@ sudo puppet agent --test
 sudo systemctl restart nagios-nrpe-server
 sudo systemctl restart nagios4.service
 ```
-![image](https://github.com/user-attachments/assets/e60bdeb0-9bd4-485f-8bed-fb0a03ac76f6)
+![image](https://github.com/user-attachments/assets/7b5d1d27-f35c-473c-9ec7-2805b26b0e53)
 
 ***
 
