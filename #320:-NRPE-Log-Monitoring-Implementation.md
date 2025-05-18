@@ -54,7 +54,7 @@ sudo chown nagios:nagios /usr/lib/nagios/plugins/check_syslog_logs.sh
 
 **Command**: 
 ```bash
-sudo nano /etc/nagios/nrpe.cfg
+sudo nano /etc/puppetlabs/code/modules/nrpe/files/nrpe.cfg
 command[check_syslog_logs]=/usr/lib/nagios/plugins/check_syslog_logs.sh
 ```
 ![image](https://github.com/user-attachments/assets/8259f3cf-47df-4ce9-87b2-54cd2873f1bc)
