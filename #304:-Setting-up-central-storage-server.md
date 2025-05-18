@@ -82,8 +82,8 @@ rsync -avz -e "ssh -i ~/.ssh/id_rsa" /tmp/owncloud.sql group-c@20.40.64.18:/home
 ```bash
 #!/bin/bash
 TIMESTAMP=$(date +%F_%H-%M)
-mysqldump -u root -p'[your_password]' owncloud > /tmp/owncloud.sql
-rsync -avz -e "ssh -i ~/.ssh/id_rsa" /tmp/owncloud.sql group-c@20.40.64.18:/home/group-c/storage/db/db-owncloudsql-$TIMESTAMP.sql
+rsync -avz -e "ssh -i ~/.ssh/id_rsa" /etc/puppet/ group-e@20.40.64.18:/home/group-e/storage/mgmt/mgmt-puppet-$TIMESTAMP/
+rsync -avz -e "ssh -i ~/.ssh/id_rsa" /opt/scripts/ group-e@20.40.64.18:/home/group-e/storage/mgmt/mgmt-scripts-$TIMESTAMP/
 ```
 
 ***
