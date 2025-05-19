@@ -143,8 +143,9 @@ export DOMAINS="-d group-c.op-bit.nz"
 ### Create an SSL certificate
 
 **Description**: This does not work
+
 **Command**:
 
-sudo /etc/letsencrypt/<your-domain-name>.sh
+sudo /etc/letsencrypt/group-c.op-bit.nz.sh
 
 ***
