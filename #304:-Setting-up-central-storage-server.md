@@ -56,6 +56,7 @@ Need to check were these go next class
 TIMESTAMP=$(date +%F_%H-%M)
 rsync -avz -e "ssh -i ~/.ssh/id_rsa" /var/www/html/owncloud/ group-c@20.40.64.18:/home/group-c/storage/app/app-owncloud-$TIMESTAMP/
 rsync -avz -e "ssh -i ~/.ssh/id_rsa" /etc/apache2/ group-c@20.40.64.18:/home/group-c/storage/app/app-apache2-$TIMESTAMP/
+rsync -avz -e "ssh -i ~/.ssh/id_rsa" /etc/puppetlabs/ group-c@20.40.64.18:/home/group-c/storage/mgmt/mgmt-puppetlabs-$TIMESTAMP/
 ```
 
 ***
