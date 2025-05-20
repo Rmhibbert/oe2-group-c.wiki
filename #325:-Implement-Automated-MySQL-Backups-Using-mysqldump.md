@@ -103,7 +103,126 @@ sudo puppet agent -t
 
 The backup script correctly produces daily backups. Weekly backups have not appeared yet because the script only generates them on Sundays. This behavior is intentional, following the logic built into the script based on the day of the week.
 
-## Challenges
-Text
+---
 
-***
+# Restoration Runbook
+
+## Objective
+Restore the owncloud MySQL database from a backup created via mysqldump to recover from data loss, corruption, or outage, ensuring minimal downtime and data consistency.
+
+## Prerequisites
+
+* You have access to the DB server (where MySQL runs).
+* You have access to the offsite storage (via SSH + rsync).
+* MySQL is running, and you have root or equivalent privileges.
+* A recent backup .sql file exists (daily or weekly).
+
+##  Restoration Steps
+
+### Restore from Local Backup (If Backup Exists Locally)
+```bash
+# List available local backups
+ls -lh /opt/backups/
+
+# Stop OwnCloud-related services to prevent DB writes
+sudo systemctl stop apache2     # or nginx/php-fpm
+
+# Drop and recreate the database (CAUTION: this deletes existing data!)
+sudo mysql -u root -p
+> DROP DATABASE IF EXISTS owncloud;
+> CREATE DATABASE owncloud;
+> EXIT;
+
+# Restore the SQL file
+mysql -u root -p owncloud < /opt/backups/db-owncloudsql-daily-YYYY-MM-DD_HH-MM.sql
+
+# Start services
+sudo systemctl start apache2
+```
+
+### Restore from Offsite Backup (If Backup is Offsite Only)
+```bash
+# Pull backup from remote offsite storage to /opt/backups
+rsync -avz -e "ssh -i ~/.ssh/id_rsa" group-c@20.40.64.18:/home/group-c/storage/db/db-owncloudsql-daily-YYYY-MM-DD_HH-MM.sql /opt/backups/
+
+# Proceed with the same restoration steps as above
+sudo systemctl stop apache2
+sudo mysql -u root -p
+> DROP DATABASE IF EXISTS owncloud;
+> CREATE DATABASE owncloud;
+> EXIT;
+
+mysql -u root -p owncloud < /opt/backups/db-owncloudsql-daily-YYYY-MM-DD_HH-MM.sql
+
+sudo systemctl start apache2
+```
+
+### Post-Restore Validation
+
+```bash
+# Confirm DB is populated
+mysql -u root -p -e "USE owncloud; SHOW TABLES;"
+```
+
+### Troubleshooting
+
+| Problem                   | Solution                                                       |
+|---------------------------|----------------------------------------------------------------|
+| **Backup not found**      | Check the timestamp format, or sync from remote using `rsync`. |
+| **ERROR 1049 (Unknown DB)** | You forgot to `CREATE DATABASE owncloud;` before restore.       |
+| **Permission Denied**     | Check that your MySQL user has the correct privileges.         |
+| **Empty tables**          | Make sure the correct `.sql` backup file was used.             |
+| **Can't login to OwnCloud** | Ensure web server, PHP, and MySQL services are all running.     |
+
+---
+
+# 🔗 Integration Notes for MySQL Backup System
+
+## 📦 Overview
+
+This backup system integrates **automated MySQL logical backups** with the existing **rsync-based remote backup infrastructure**. It ensures transactionally consistent backups of the `owncloud` database using `mysqldump`, scheduled by **Puppet** with a cron job, and stored both locally and offsite.
+
+---
+
+## 🧱 System Components
+
+| Component         | Description                                                                 |
+|------------------|-----------------------------------------------------------------------------|
+| `mysqldump`       | Creates logical `.sql` backups with `--single-transaction` for consistency |
+| `backup_user`     | MySQL user with `SELECT`, `LOCK TABLES`, and `SHOW VIEW` privileges only   |
+| `backup-db.sh`    | Bash script that handles backup creation, naming, and retention            |
+| `rsync`           | Transfers backup files to remote offsite storage                           |
+| `/opt/backups/`   | Local backup directory on the DB server                                    |
+| Puppet Cron Job   | Automates daily (and weekly) backup execution at `02:00`                   |
+
+---
+
+## 📁 File Locations
+
+| File / Path                                                     | Purpose                                                                 |
+|------------------------------------------------------------------|-------------------------------------------------------------------------|
+| `/opt/backups/`                                                  | Stores local `.sql` backups on the **DB server**                        |
+| `/opt/scripts/backup.sh`                                         | Executable backup script on the **DB server**, deployed via Puppet      |
+| `/etc/puppetlabs/code/modules/backup/files/backup-db.sh`        | Main backup script on the **management server (Puppet master)**         |
+| `/home/group-c/storage/db/`                                      | Offsite **remote backup storage** used by `rsync`                       |
+| `~/.ssh/id_rsa`                                                  | SSH private key used for secure `rsync` file transfers                  |
+
+---
+
+## 🕒 Scheduling with Puppet
+
+The backup script is scheduled using Puppet to run daily at 2:00 AM **only on the DB server**.
+
+**Puppet `init.pp` Example:**
+```puppet
+cron { 'mysql-daily-backup':
+  ensure  => present,
+  user    => 'root',
+  hour    => '2',
+  minute  => '0',
+  command => '/opt/scripts/backup-db.sh',
+  onlyif  => 'hostname | grep db',
+}
+
+
+
