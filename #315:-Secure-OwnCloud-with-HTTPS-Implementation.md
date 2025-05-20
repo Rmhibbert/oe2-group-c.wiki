@@ -206,3 +206,7 @@ edit /etc/letsencrypt/options-ssl-apache.conf
 
 **Command**: Remove the TLS 1 & TLS 1.1 option on the SSLProtocol
 ***
+
+search for group-c.op-bit.nz
+
+https://www.ssllabs.com/ssltest/analyze.html
