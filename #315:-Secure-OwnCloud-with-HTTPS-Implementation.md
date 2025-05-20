@@ -2,12 +2,32 @@
 
 ### Install certbot
 
-**Description**: Use commands
+**Description**: First run these 2 commands to make sure they are installed, run the recommended commands if they aren't 
 
-**Command**:
+**Command**: pip --version, snap version
+***
 
-sudo apt update
-sudo apt install certbot python3-certbot-apache -y
+**Description**: Install certbot
+
+**Command**: sudo snap install --classic certbot 
+
+***
+
+**Description**: check that certbot can be run
+
+**Command**: sudo ln -s /snap/bin/certbot /usr/bin/certbot
+
+***
+
+**Description**: Use certbot to get a certificate
+
+**Command**: sudo certbot --apache
+
+***
+
+**Description**: Make certbot automatically renew
+
+**Command**: sudo certbot renew --dry-run
 
 ***
 
@@ -41,6 +61,7 @@ sudo chmod +x *.sh
 **Command**:
 
 cd /etc/letsencrypt
+
 sudo touch cli.ini list.sh renew.sh renew-cron.sh delete.sh group-c.op-bit.nz.sh
 
 sudo chmod +x *.sh
@@ -136,16 +157,52 @@ LE_CB="certbot"
 # Replace example.com with your domain name(s)
 export DOMAINS="-d group-c.op-bit.nz"
 
-"$LE_PATH/$LE_CB" certonly --config /etc/letsencrypt/cli.ini "$DOMAINS"
+"$LE_PATH/$LE_CB" certonly --config /etc/letsencrypt/cli.ini "$DOMAINS" # --dry-run
 
 ***
 
 ### Create an SSL certificate
 
-**Description**: This does not work
+**Description**: Run the command
 
-**Command**:
+**Command**: sudo /etc/letsencrypt/group-c.op-bit.nz.sh
+***
 
-sudo /etc/letsencrypt/group-c.op-bit.nz.sh
+### Crontab Automatic Renewal
 
+**Description**: make sure you are in the home folder cd /
+
+**Command**: sudo crontab -e
+***
+
+**Description**: at the end of the file add this the save and exit 
+
+**Command**: 30 03 * * 6 /etc/letsencrypt/renew-cron.sh
+***
+
+### Enable HSTS header in Apache config 
+
+**Description**: use this command
+
+**Command**: sudo a2enmod headers # Ubuntu, Debian and SUSE variants
+***
+
+### Edit owncloud config
+
+**Description**: Go to sudo nano /etc/apache2/sites-available/owncloud.conf
+
+**Command**: change virtual host to from 80 to 443
+and add this to the end 
+
+Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+sudo systemctl restart apache2
+
+***
+
+**Description**: Disable TLS 1.0/1.1 
+
+edit /etc/letsencrypt/options-ssl-apache.conf
+
+**Command**: Remove the TLS 1 & TLS 1.1 option on the SSLProtocol
 ***
