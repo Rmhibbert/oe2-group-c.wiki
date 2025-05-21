@@ -68,26 +68,130 @@ class owncloud_users::config {
 
 #!/bin/bash
 
-OCC_CMD="sudo -u www-data php /var/www/owncloud/occ"
-CSV_FILE="/tmp/user_list.csv"
+# Set the path to the occ command
+OCC_CMD="/var/www/owncloud/occ"
 
-generate_password() {
-  while true; do
-    PASS=$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c12)
-    [[ "$PASS" =~ [A-Z] ]] && [[ "$PASS" =~ [a-z] ]] && [[ "$PASS" =~ [0-9] ]] && break
-  done
-  echo "$PASS"
-}
-
-echo "Username,Password" > $CSV_FILE
-
+# Loop through 1 to 20 to create users
 for i in $(seq -w 1 20); do
-  USER="ocuser$i"
-  PASS=$(generate_password)
+    username="ocuser$i"
+    password=$(openssl rand -base64 12)
 
-  $OCC_CMD user:add --password-from-env "$USER" <<< "$PASS"
-  $OCC_CMD user:setting "$USER" login force_password_reset true
+    echo "Creating user: $username"
 
-  echo "$USER,$PASS" >> $CSV_FILE
+    # Export OC_PASS correctly and run the user:add command
+    sudo -u www-data env OC_PASS="$password" php "$OCC_CMD" user:add --password-from-env "$username"
+
+    # Force password reset
+    sudo -u www-data php "$OCC_CMD" user:setting "$username" core force_password_change --value "true"
+
+    # Output credentials (for your records or further processing)
+    echo "$username:$password"
 done
 ***
+
+### Add the module to site.pp apps-c.oe2.org.nz
+
+**Description**: sudo nano /etc/puppetlabs/code/environments/production/manifests/site.pp
+
+**Command**: include owncloud_users
+***
+
+### Change to apps server
+
+**Description**: Run puppet to deploy and run script
+
+**Command**: sudo puppet agent -t --debug
+
+***
+
+### Check for users 
+
+**Description**: Check that the user_list.csv was generated
+
+**Command**: cat /tmp/user_list.csv
+
+![image](https://github.com/user-attachments/assets/f2a946f2-36aa-4d0b-9c23-4fdcac398086)
+
+I haven't showed passwords but they are there
+***
+
+### Update NRPE config 
+
+**Description**: Inside sudo nano /etc/nagios/nrpe.cfg add this command
+
+**Command**: command[check_apache_http]=/usr/lib/nagios/plugins/check_http -H localhost
+
+then sudo systemctl restart nagios-nrpe-server
+***
+
+### Update /usr/local/bin/create_oc_users.sh in apps 
+
+**Description**: copy of my mgmt create_oc_users.sh
+
+**Command**:  
+
+#!/bin/bash
+
+OCC_CMD="/var/www/owncloud/occ"
+CSV_PATH="/tmp/user_list.csv"
+
+# Header for CSV file
+echo "username,password" > "$CSV_PATH"
+
+# Function to generate compliant passwords
+generate_password() {
+  local password=""
+  while true; do
+    password=$(</dev/urandom tr -dc 'A-Za-z0-9' | head -c12)
+    if [[ "$password" =~ [A-Z] && "$password" =~ [a-z] && "$password" =~ [0-9] ]]; then
+      echo "$password"
+      return
+    fi
+  done
+}
+
+for i in $(seq -w 1 20); do
+  username="ocuser$i"
+  password=$(generate_password)
+
+  echo "Creating user: $username"
+
+  if sudo -u www-data php "$OCC_CMD" user:add --password-from-env "$username" 2>&1 | grep -q "already exists"; then
+    echo "User $username already exists. Skipping creation."
+  else
+    sudo -u www-data env OC_PASS="$password" php "$OCC_CMD" user:add --password-from-env "$username"
+  fi
+
+  # Apply force password reset
+  sudo -u www-data php "$OCC_CMD" user:setting "$username" core force_password_change --value "true"
+
+  # Log to CSV
+  echo "$username,$password" >> "$CSV_PATH"
+done
+
+echo "User creation complete. CSV saved to $CSV_PATH"
+
+***
+
+
+### Create the users
+
+**Description**: Run the script
+
+**Command**:  sudo /usr/local/bin/create_oc_users.sh
+
+![image](https://github.com/user-attachments/assets/4c4b0068-1c91-49f7-a7c2-d9740f427235)
+
+check the passwords cat /tmp/user_list.csv
+
+***
+
+### Testing in owncloud web 
+
+**Description**: login with ocuser20 http://group-c.op-bit.nz/owncloud
+
+![image](https://github.com/user-attachments/assets/e3c909d1-983b-4b55-b3b5-7dd7c7b0423e)  
+
+***
+
+It is not forcing me to change my password
