@@ -64,6 +64,45 @@ class owncloud_users::config {
 }
 ***
 
+**Description**: sudo nano /etc/puppetlabs/code/modules/owncloud_users/templates/user_list.csv.erb
+
+**Command**:
+<%# modules/owncloud_users/templates/user_list.csv.erb %>
+<%# ERB template for generating OwnCloud user credentials CSV %>
+username,password
+<%
+# Function to generate secure password meeting policy requirements
+def generate_secure_password(length = 12)
+  # Character sets (no special characters per client requirement)
+  uppercase = ('A'..'Z').to_a
+  lowercase = ('a'..'z').to_a
+  numbers = ('0'..'9').to_a
+  
+  # Ensure at least one from each required set
+  password = []
+  password << uppercase.sample
+  password << lowercase.sample
+  password << numbers.sample
+  
+  # Fill remaining length with random characters from all sets
+  all_chars = uppercase + lowercase + numbers
+  (length - 3).times do
+    password << all_chars.sample
+  end
+  
+  # Shuffle the password array and join
+  password.shuffle.join
+end
+
+# Generate 20 users (ocuser01 to ocuser20)
+(1..20).each do |i|
+  username = sprintf("ocuser%02d", i)
+  password = generate_secure_password(12)
+-%>
+<%= username %>,<%= password %>
+<% end -%>
+
+***
 **Description**: sudo nano /etc/puppetlabs/code/modules/owncloud_users/files/create_oc_users.sh
 
 **Command**:
