@@ -14,21 +14,23 @@ PATTERNS="ERROR|CRITICAL|WARNING"
 THRESHOLD_WARNING=3
 THRESHOLD_CRITICAL=10
 
-# Check last 100 lines for relevant patterns
-MATCHES=$(tail -n 100 "$LOG_FILE" 2>/dev/null | grep -E "$PATTERNS" | wc -l)
-MATCHES=${MATCHES:-0}
+# Get matching log lines
+MATCHES=$(tail -n 100 "$LOG_FILE" | grep -E "$PATTERNS")
+COUNT=$(echo "$MATCHES" | wc -l)
 
-if [ "$MATCHES" -ge "$THRESHOLD_CRITICAL" ]; then
-    echo "CRITICAL: $MATCHES suspicious log entries found in last 100 lines"
+# Flatten log lines into one line
+MATCHED_LOGS=$(echo "$MATCHES" | tr '\n' ' ')
+
+if [ "$COUNT" -ge "$THRESHOLD_CRITICAL" ]; then
+    echo "CRITICAL: $COUNT suspicious entries found - $MATCHED_LOGS"
     exit 2
-elif [ "$MATCHES" -ge "$THRESHOLD_WARNING" ]; then
-    echo "WARNING: $MATCHES suspicious log entries found in last 100 lines"
+elif [ "$COUNT" -ge "$THRESHOLD_WARNING" ]; then
+    echo "WARNING: $COUNT suspicious entries found - $MATCHED_LOGS"
     exit 1
 else
-    echo "OK: Only $MATCHES suspicious log entries in last 100 lines"
+    echo "OK: Only $COUNT suspicious entries"
     exit 0
 fi
-
 ```
 
 **Code Explanation**: This script monitors the last 100 lines of /var/log/syslog for occurrences of the keywords ERROR, CRITICAL, or WARNING, counts how many times they appear, and returns an appropriate Nagios-compatible status—OK if fewer than 3 matches are found, WARNING if there are 3 to 9 matches, and CRITICAL if 10 or more matches are found.
