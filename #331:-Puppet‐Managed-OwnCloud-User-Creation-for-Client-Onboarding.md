@@ -76,6 +76,33 @@ Link to ticket: https://rt.dataraster.com/Ticket/Display.html?id=331&results=469
 
 **Command**:
 
+    #!/bin/bash
+    # Shell script to create users from CSV file
+
+    OCC_CMD="/var/www/owncloud/occ"
+    CSV_FILE="/var/www/owncloud/user_list.csv"
+
+    if [[ ! -f "$CSV_FILE" ]]; then
+        log "ERROR: CSV file not found at $CSV_FILE"
+        exit 1
+    fi
+
+    tail -n +2 "$CSV_FILE" | while IFS=',' read -r username password || [[ -n "$username" ]]; do
+        username=$(echo "$username" | tr -d '\r')
+        password=$(echo "$password" | tr -d '\r')
+        log "Processing user: $username"
+
+        if sudo -u www-data php "$OCC_CMD" user:info "$username" &>/dev/null; then
+            log "User $username already exists, skipping."
+        else
+            if sudo -u www-data env OC_PASS="$password" php "$OCC_CMD" user:add --password-from-env 
+         "$username"; then
+            log "User $username created successfully."
+            else
+                log "ERROR: Failed to create user $username"
+            fi
+        fi
+      done
 ***
 
 ### Add the module to site.pp apps-c.oe2.org.nz
