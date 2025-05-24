@@ -48,28 +48,71 @@ Link to ticket: https://rt.dataraster.com/Ticket/Display.html?id=331&results=469
 **Command**:
 
     class owncloud_users::config {
+    file { '/usr/local/bin/create_oc_users.sh':
+      ensure  => file,
+      source  => 'puppet:///modules/owncloud_users/create_oc_users.sh',
+      mode    => '0755',
+      owner   => 'root',
+      group   => 'root',
+    }
 
-      file { '/usr/local/bin/create_oc_users.sh':
-      ensure  => 'file',
-     mode    => '0755',
-     owner   => 'root',
-     group   => 'root',
-     source  => 'puppet:///modules/owncloud_users/create_oc_users.sh',
-     }
+    file { '/var/www/owncloud/user_list.csv':
+      ensure  => file,
+      mode    => '0640',
+      owner   => 'root',
+      group   => 'www-data',
+      content => template('owncloud_users/user_list.csv.erb'),
+    }
 
-     exec { 'create-owncloud-users':
-     command     => '/usr/local/bin/create_oc_users.sh',
-     path        => ['/usr/bin', '/usr/sbin', '/bin', '/sbin'],
-     logoutput   => true,
-     refreshonly => false,
-     unless      => 'test -f /tmp/user_list.csv',  # Only runs once
-     }
-     }
+    exec { 'create-owncloud-users':
+      command     => '/usr/local/bin/create_oc_users.sh',
+      path        => ['/usr/bin', '/usr/sbin', '/bin', '/sbin'],
+      refreshonly => true,
+      logoutput   => true,
+      subscribe   => [ File['/usr/local/bin/create_oc_users.sh'], File['/var/www/owncloud/user_list.csv'] ],
+      require     => [ File['/usr/local/bin/create_oc_users.sh'], File['/var/www/owncloud/user_list.csv'] ],
+    }
+    }
+
 ***
 
 **Description**: sudo nano /etc/puppetlabs/code/modules/owncloud_users/templates/user_list.csv.erb
 
 **Command**:
+
+    <%# modules/owncloud_users/templates/user_list.csv.erb %>
+    username,password
+    <%
+    # Function to generate secure password meeting policy requirements
+    def generate_secure_password(length = 12)
+      # Character sets (no special characters per client requirement)
+      uppercase = ('A'..'Z').to_a
+      lowercase = ('a'..'z').to_a
+      numbers = ('0'..'9').to_a
+
+      # Ensure at least one from each required set
+      password = []
+      password << uppercase.sample
+      password << lowercase.sample
+      password << numbers.sample
+
+      # Fill remaining length with random characters from all sets
+      all_chars = uppercase + lowercase + numbers
+      (length - 3).times do
+        password << all_chars.sample
+      end
+
+      # Shuffle the password array and join
+      password.shuffle.join
+    end
+
+    # Generate 20 users (ocuser01 to ocuser20)
+    (1..20).each do |i|
+      username = sprintf("ocuser%02d", i)
+      password = generate_secure_password(12)
+    -%>
+    <%= username %>,<%= password %>
+    <% end -%>
 
 ***
 **Description**: sudo nano /etc/puppetlabs/code/modules/owncloud_users/files/create_oc_users.sh
@@ -120,23 +163,12 @@ Link to ticket: https://rt.dataraster.com/Ticket/Display.html?id=331&results=469
 
 ***
 
-### Check for users 
+**Description**: Testing if the users are created in the csv
 
-**Description**: Check that the user_list.csv was generated
+**Command**: sudo cat /var/www/owncloud/user_list.csv
 
-**Command**: cat /tmp/user_list.csv
+![image](https://github.com/user-attachments/assets/aad00382-0e02-435a-8514-812dabe7fe34)
 
-![image](https://github.com/user-attachments/assets/f2a946f2-36aa-4d0b-9c23-4fdcac398086)
-
-***
-
-### Update NRPE config 
-
-**Description**: Inside sudo nano /etc/nagios/nrpe.cfg add this command
-
-**Command**: command[check_apache_http]=/usr/lib/nagios/plugins/check_http -H localhost
-
-then sudo systemctl restart nagios-nrpe-server
 ***
 
 ### Testing in owncloud web 
