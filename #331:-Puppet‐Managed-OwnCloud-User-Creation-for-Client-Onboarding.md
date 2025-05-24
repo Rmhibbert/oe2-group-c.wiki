@@ -133,13 +133,17 @@ Link to ticket: https://rt.dataraster.com/Ticket/Display.html?id=331&results=469
     tail -n +2 "$CSV_FILE" | while IFS=',' read -r username password || [[ -n "$username" ]]; do
         username=$(echo "$username" | tr -d '\r')
         password=$(echo "$password" | tr -d '\r')
+
+        if [[ "$username" == "username" || -z "$username" ]]; then
+          continue
+        fi
+
         log "Processing user: $username"
 
         if sudo -u www-data php "$OCC_CMD" user:info "$username" &>/dev/null; then
             log "User $username already exists, skipping."
         else
-            if sudo -u www-data env OC_PASS="$password" php "$OCC_CMD" user:add --password-from-env 
-         "$username"; then
+           if sudo -u www-data env OC_PASS="$password" php "$OCC_CMD" user:add --password-from-env "$username"; then
             log "User $username created successfully."
             else
                 log "ERROR: Failed to create user $username"
@@ -175,6 +179,12 @@ Link to ticket: https://rt.dataraster.com/Ticket/Display.html?id=331&results=469
 
 **Description**: login with ocuser20 http://group-c.op-bit.nz/owncloud
 
-![image](https://github.com/user-attachments/assets/e3c909d1-983b-4b55-b3b5-7dd7c7b0423e)  
+![image](https://github.com/user-attachments/assets/e3c909d1-983b-4b55-b3b5-7dd7c7b0423e) 
+
+![image](https://github.com/user-attachments/assets/c0712ab3-a900-44a6-bd13-9181ecf436dd)
+
+![image](https://github.com/user-attachments/assets/e5938a2e-034e-4236-aa59-88d48c9979a7) 
 
 ***
+
+### Need to add about manually adding the password reset in the gui as an admin user
