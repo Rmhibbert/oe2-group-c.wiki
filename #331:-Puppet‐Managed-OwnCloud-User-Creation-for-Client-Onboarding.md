@@ -157,6 +157,9 @@ Link to ticket: https://rt.dataraster.com/Ticket/Display.html?id=331&results=469
 **Description**: sudo nano /etc/puppetlabs/code/environments/production/manifests/site.pp
 
 **Command**: include owncloud_users
+
+![image](https://github.com/user-attachments/assets/fbf7d357-c7b6-4abd-88a9-6a193f9d2cc6)
+
 ***
 
 ### Change to apps server
