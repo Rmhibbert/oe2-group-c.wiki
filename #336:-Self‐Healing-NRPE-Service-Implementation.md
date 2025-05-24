@@ -15,7 +15,8 @@ LOGFILE="/var/log/nagios/nrpe_recovery.log"
 echo "$(date): Script triggered for host $HOST" >> "$LOGFILE"
 
 # Run the restart command and log both stdout and stderr
-/usr/bin/ssh -i /home/group-c/.ssh/id_rsa -o StrictHostKeyChecking=no group-c@"$HOST" "sudo /usr/bin/systemctl resta>SSH_EXIT=$?
+/usr/bin/ssh -i /home/group-c/.ssh/id_rsa -o StrictHostKeyChecking=no group-c@"$HOST" "sudo /usr/bin/systemctl restart nagios-nrpe-server" >> "$LOGFILE" 2>&1
+SSH_EXIT=$?
 
 if [ $SSH_EXIT -eq 0 ]; then
     echo "$(date): Successfully restarted NRPE on $HOST" >> "$LOGFILE"
