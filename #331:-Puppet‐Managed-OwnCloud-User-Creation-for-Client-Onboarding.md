@@ -192,6 +192,8 @@ This script reads the usernames and passwords from the CSV file and them creates
 
 ![image](https://github.com/user-attachments/assets/aad00382-0e02-435a-8514-812dabe7fe34)
 
+![image](https://github.com/user-attachments/assets/8bb72b57-0b2e-4672-b2ff-feba74eca321)
+
 ***
 
 ### Testing in owncloud web 
