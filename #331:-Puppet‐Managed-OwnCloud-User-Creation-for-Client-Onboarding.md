@@ -78,6 +78,8 @@ Link to ticket: https://rt.dataraster.com/Ticket/Display.html?id=331&results=469
 
 **Description**: sudo nano /etc/puppetlabs/code/modules/owncloud_users/templates/user_list.csv.erb
 
+This file generates 20 usernames and matching unique passwords 
+
 **Command**:
 
     <%# modules/owncloud_users/templates/user_list.csv.erb %>
@@ -116,6 +118,8 @@ Link to ticket: https://rt.dataraster.com/Ticket/Display.html?id=331&results=469
 
 ***
 **Description**: sudo nano /etc/puppetlabs/code/modules/owncloud_users/files/create_oc_users.sh
+
+This script reads the usernames and passwords from the CSV file and them creates them in owncloud
 
 **Command**:
 
@@ -162,6 +166,18 @@ Link to ticket: https://rt.dataraster.com/Ticket/Display.html?id=331&results=469
 
 ***
 
+### Force password reset upon first login this was done through the admin user settings in the UI
+
+**Description**: Make sure password policy is active in the apps section of admin settings
+
+![image](https://github.com/user-attachments/assets/e3c45d1c-5042-4fd3-a069-026fce597a71)
+
+**Description**: "Force users to change their password on first login" is ticked in the security section of admin settings
+
+![image](https://github.com/user-attachments/assets/a23942fb-a82f-4f46-b8a7-7c514416dd66)
+
+***
+
 ### Change to apps server
 
 **Description**: Run puppet to deploy and run script
@@ -189,5 +205,3 @@ Link to ticket: https://rt.dataraster.com/Ticket/Display.html?id=331&results=469
 ![image](https://github.com/user-attachments/assets/e5938a2e-034e-4236-aa59-88d48c9979a7) 
 
 ***
-
-### Need to add about manually adding the password reset in the gui as an admin user
