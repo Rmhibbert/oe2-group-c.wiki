@@ -42,12 +42,21 @@ Include communication with the reporting Operations team member and the manager
 - Before and After Evidence:
 Screenshots, logs, or command outputs showing system state before and after remediation.
 
+This is me communicating with my team member about the issue, and the time stamps
+
+![image](https://github.com/user-attachments/assets/63a4dd5d-500a-47d6-879a-91f406d487ff)
+![image](https://github.com/user-attachments/assets/b0e19079-e3d2-489c-aa4e-9f0f0afb71f7)
+
+Here is me communicating with the manager
+
+![image](https://github.com/user-attachments/assets/f6af93c8-9e37-4949-8683-52095e890f3b)
+
 ### - Sub Tickets (if any):
 
 https://rt.dataraster.com/Ticket/Display.html?id=342&results=711977685d3f11b73a32fdefd855742d
 
 ### - Time Taken:
-Total time spent investigating and resolving the issue.
+3 hours
 
 ### - Lessons Learned:
 Key takeaways or process improvements identified from this incident.
