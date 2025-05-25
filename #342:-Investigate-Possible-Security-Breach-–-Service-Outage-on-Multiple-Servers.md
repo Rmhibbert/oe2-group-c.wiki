@@ -30,7 +30,12 @@ It was identified via our slack notifications
 * sudo find /var/lib/mysql -type d -exec chmod 750 {} \; sudo find /var/lib/mysql -type f -exec chmod 660 {} \; sudo chown -R mysql:mysql /var/lib/mysql
 * sudo systemctl start mariadb
 * then restart and test sudo systemctl restart mariadb sudo systemctl status mariadb
-* it is now active 
+* still having issues so I ran this command to see if mariaDB was running ps aux | grep mariadb
+* That is when I discovered this file sim_mariadb_attack.sh the then looked at its location /usr/local/bin/tmp$ ls and discovered the other script sim_disk_attack.sh
+* I removed them, using shred rather than rm as it overwrites it first to stop recovery of the scripts 
+* sudo shred -u /usr/local/bin/tmp/sim_disk_attack.sh
+* sudo shred -u /usr/local/bin/tmp/sim_mariadb_attack.sh
+
 
 ### - Correspondence with Affected Parties:
 Include communication with the reporting Operations team member and the manager
