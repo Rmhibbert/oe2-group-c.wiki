@@ -1,8 +1,7 @@
 # Incident response
 
 ### Trigger/Root Cause(s):
-The error message is Can't connect to MySQL server on 'db-c:3306' (111)
-Which means connection refused
+Two malicious scripts
 
 ### - Impact:
 DB Servers Service on host db-c
@@ -59,7 +58,7 @@ https://rt.dataraster.com/Ticket/Display.html?id=342&results=711977685d3f11b73a3
 3 hours
 
 ### - Lessons Learned:
-Key takeaways or process improvements identified from this incident.
+I have identified it is a good idea to use a search for suspicious scripts eg. attack ect
 
 ### - Tools/Action Items:
-List any tools, scripts, or configurations used .
+Full process is documented in Resolution Steps see above
