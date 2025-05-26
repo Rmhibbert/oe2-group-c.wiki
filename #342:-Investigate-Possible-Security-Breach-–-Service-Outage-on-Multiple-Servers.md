@@ -34,7 +34,11 @@ It was identified via our slack notifications
 * I removed them, using shred rather than rm as it overwrites it first to stop recovery of the scripts 
 * sudo shred -u /usr/local/bin/tmp/sim_disk_attack.sh
 * sudo shred -u /usr/local/bin/tmp/sim_mariadb_attack.sh
-
+* Also sudo kill -9 /usr/local/bin/tmp/sim_mariadb_attack.sh sudo kill -9 /usr/local/bin/tmp/sim_disk_attack.sh
+*I have noticed that the apps is also having the same issue and ownClowd is down so i am repeating the majority of the steps 
+* using pstree -p to check if they still exist
+* on apps I restored the permission to the config file sudo chmod 640 /var/www/owncloud/config/config.php
+* I then used sudo systemctl restart apache2 and now ownCloud is back online 
 
 ### - Correspondence with Affected Parties:
 Include communication with the reporting Operations team member and the manager
