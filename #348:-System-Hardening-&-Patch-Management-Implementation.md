@@ -468,7 +468,6 @@ class ssh_monitor {
 
 ![image](https://github.com/user-attachments/assets/fb95a6d2-c57a-4cf3-92f0-1f7e6072921f)
 ![image](https://github.com/user-attachments/assets/a20095ed-75ea-469f-9171-505a78e54214)
-**DB server screenshot**
 
 You can also verify the warning directly from the management server using the following command:
 ```bash
