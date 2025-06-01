@@ -62,6 +62,7 @@ Link to ticket: https://rt.dataraster.com/Ticket/Display.html?id=331&results=469
       owner   => 'root',
       group   => 'www-data',
       content => template('owncloud_users/user_list.csv.erb'),
+      replace => false,
     }
 
     exec { 'create-owncloud-users':
